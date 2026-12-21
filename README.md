@@ -6,7 +6,12 @@ product-inventory system through **tools** — over HTTP, with authentication,
 input validation and an audit trail on every call.
 
 I've built MCP servers for production enterprise use (Java, tools over HTTP,
-OAuth-secured). This repo is a small, clean, public version of that pattern so
+OAuth-secured). The pattern: the product is multiple services behind
+controllers, and the MCP layer calls **only the controllers** — never the
+services or database directly. Each tool's description and prompt define
+exactly what that tool may do, so the AI gets scoped, least-privilege access
+instead of access to everything, with agent orchestration on top. This repo
+is a small, clean, public version of that pattern so
 you can see exactly how I structure one. The protocol layer is hand-rolled
 JSON-RPC 2.0 — no magic — because the interesting engineering in MCP is not
 the framing, it's the **trust boundary**: who may call what, with which
